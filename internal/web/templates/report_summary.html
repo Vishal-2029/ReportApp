@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Account Report Summary - {{.Account.Name}}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1 { color: #333; }
+    .summary-box { 
+        border: 1px solid #ddd; 
+        padding: 20px; 
+        width: 400px; 
+        background: #f9f9f9;
+        border-radius: 8px;
+    }
+    .summary-box div { margin-bottom: 10px; font-size: 16px; }
+    .label { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Report Summary: {{.Account.Name}}</h1>
+
+  <div class="summary-box">
+    <div><span class="label">Account ID:</span> {{.Account.ID}}</div>
+    <div><span class="label">Created At:</span> {{.Account.CreatedAt}}</div>
+    <div><span class="label">Total Trades:</span> {{.TotalTrades}}</div>
+    <div><span class="label">Total Volume:</span> {{printf "%.2f" .TotalVolume}}</div>
+    <div><span class="label">Total Profit:</span> {{printf "%.2f" .TotalProfit}}</div>
+    <div><span class="label">Average Profit per Trade:</span> {{printf "%.2f" .AvgProfitPerTrade}}</div>
+    <div><span class="label">Win Rate:</span> {{printf "%.2f" .WinRate}}%</div>
+  </div>
+</body>
+</html>

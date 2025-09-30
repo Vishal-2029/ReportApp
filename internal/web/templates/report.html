@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Account Trade Report - {{.Account.Name}}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .summary { margin-bottom: 20px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: 8px; border: 1px solid #ddd; text-align:left; }
+    th { background:#f4f4f4; }
+  </style>
+</head>
+<body>
+  <h1>Report: {{.Account.Name}}</h1>
+
+  <div class="summary">
+    <strong>Total Trades:</strong> {{.TotalTrades}}<br>
+    <strong>Total Volume:</strong> {{printf "%.2f" .TotalVolume}}<br>
+    <strong>Total Profit:</strong> {{printf "%.2f" .TotalProfit}}<br>
+    <strong>Avg Profit / Trade:</strong> {{printf "%.2f" .AvgProfitPerTrade}}<br>
+    <strong>Win Rate:</strong> {{printf "%.2f" .WinRate}}%<br>
+  </div>
+
+  <h2>Trades</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Symbol</th><th>Side</th><th>Qty</th><th>Entry</th><th>Exit</th><th>Profit</th><th>Opened</th><th>Closed</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Account.Deals}}
+      <tr>
+        <td>{{.ID}}</td>
+        <td>{{.Symbol.Ticker}}</td>
+        <td>{{.Side}}</td>
+        <td>{{printf "%.4f" .Qty}}</td>
+        <td>{{printf "%.4f" .PriceEntry}}</td>
+        <td>{{printf "%.4f" .PriceExit}}</td>
+        <td>{{printf "%.2f" .Profit}}</td>
+        <td>{{.OpenedAt}}</td>
+        <td>{{.ClosedAt}}</td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</body>
+</html>
